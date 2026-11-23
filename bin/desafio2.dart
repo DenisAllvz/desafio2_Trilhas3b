@@ -43,7 +43,7 @@ if (resposta == perguntas[0]['correta']) {
   pontos++;
 } else {
   print('Resposta incorreta!');
-  print('A alternativa correta era ${pergunta[0]['correta']}.');
+  print('A alternativa correta era ${perguntas[0]['correta']}.');
 }
 
 }
