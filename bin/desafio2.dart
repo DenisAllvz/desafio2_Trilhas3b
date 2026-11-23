@@ -27,23 +27,37 @@ while (nome == null || nome.trim().isEmpty) {
 
 print("Bem vindo $nome!");
 
-print('\n${perguntas[0]['enunciado']}\n');
+for (int i = 0; i < perguntas.length; i++) {
 
-print('A) ${perguntas[0]['A']}');
-print('B) ${perguntas[0]['B']}');
-print('C) ${perguntas[0]['C']}');
-print('D) ${perguntas[0]['D']}');
+  print('\nPERGUNTA ${i + 1}');
 
+  print('\n${perguntas[i]['enunciado']}\n');
 
-stdout.write("Sua resposta:");
-String? resposta = stdin.readLineSync()?.trim().toUpperCase();
+  print('A) ${perguntas[i]['A']}');
+  print('B) ${perguntas[i]['B']}');
+  print('C) ${perguntas[i]['C']}');
+  print('D) ${perguntas[i]['D']}');
 
-if (resposta == perguntas[0]['correta']) {
+  List<String> alternativasValidas = ['A', 'B', 'C', 'D'];
+
+  stdout.write("Sua resposta:");
+  String? resposta = stdin.readLineSync()?.trim().toUpperCase();
+
+  while (resposta == null || !alternativasValidas.contains(resposta)) {
+  stdout.write('Alternativa inválida! Digite A, B, C ou D: ');
+  resposta = stdin.readLineSync()?.trim().toUpperCase();
+}
+
+  if (resposta == perguntas[i]['correta']) {
   print('Resposta correta!');
   pontos++;
-} else {
+  } else {
   print('Resposta incorreta!');
-  print('A alternativa correta era ${perguntas[0]['correta']}.');
+  print('A alternativa correta era ${perguntas[i]['correta']}: ${perguntas[i]['B']}');
+  }
 }
+
+print('Pontuação final: $pontos de ${perguntas.length}');
+
 
 }
