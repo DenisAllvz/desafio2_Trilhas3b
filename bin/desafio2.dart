@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:desafio2/perguntas.dart';
 
 void main(List<String> arguments) {
 
@@ -26,30 +27,23 @@ while (nome == null || nome.trim().isEmpty) {
 
 print("Bem vindo $nome!");
 
+print('\n${perguntas[0]['enunciado']}\n');
 
-print('''
-----------------------------------------
-PERGUNTA 01
-----------------------------------------
+print('A) ${perguntas[0]['A']}');
+print('B) ${perguntas[0]['B']}');
+print('C) ${perguntas[0]['C']}');
+print('D) ${perguntas[0]['D']}');
 
-Qual componente é responsável por executar
-as instruções de um programa?
-
-A) Memória RAM
-B) Processador (CPU)
-C) SSD
-D) Fonte de alimentação
-''');
 
 stdout.write("Sua resposta:");
 String? resposta = stdin.readLineSync()?.trim().toUpperCase();
 
-if(resposta == "B"){
-  
-  print("Resposta correta!");
+if (resposta == perguntas[0]['correta']) {
+  print('Resposta correta!');
   pontos++;
-}else{
-  print("Resposta incorreta! A resposta correta é B) Processador (CPU)");
+} else {
+  print('Resposta incorreta!');
+  print('A alternativa correta era ${pergunta[0]['correta']}.');
 }
 
 }
