@@ -7,14 +7,16 @@ int pontos = 0;
 
 print('''
 ========================================
-            CODE & TECH
+              CODE & TECH
 ========================================
 
-Teste seus conhecimentos sobre hardware
-e arquitetura de computadores!
+Teste seus conhecimentos sobre computação!
 
+Programação, hardware, software,
+redes, segurança digital e tecnologia.
 
-  ''');
+========================================
+''');
 
 stdout.write('Digite seu nome: ');
 String? nome = stdin.readLineSync();
@@ -61,10 +63,21 @@ perguntasFiltradas.shuffle();
 List<Map<String, String>> perguntasDaPartida =
     perguntasFiltradas.take(5).toList();
 
-print('Nível selecionado: $nivelEscolhido');
-print('Perguntas encontradas: ${perguntasFiltradas.length}');
-print('Perguntas sorteadas: ${perguntasDaPartida.length}');
+if (perguntasDaPartida.isEmpty) {
+  print('Nenhuma pergunta disponível para esse nível.');
+  return;
+}
 
+print('''
+========================================
+           PARTIDA INICIADA
+========================================
+
+Dificuldade: $nivelEscolhido
+Quantidade de perguntas: ${perguntasDaPartida.length}
+
+Boa sorte, $nome!
+''');
 
 for (int i = 0; i < perguntasDaPartida.length; i++) {
 
@@ -109,16 +122,15 @@ print('''
 Jogador: $nome
 Acertos: $pontos de ${perguntasDaPartida.length}
 Aproveitamento: ${aproveitamento.toStringAsFixed(2)}%
-
 ''');
 
 if (aproveitamento >= 90) {
-  stdout.write('	Mestre da computação');
+  stdout.write('Mestre da computação');
 } else if (aproveitamento >= 60) {
-  stdout.write(' Técnico em TI');
+  stdout.write('Técnico em TI');
 } else if (aproveitamento >= 40) {
-  stdout.write(' Básico em TI');
+  stdout.write('Básico em TI');
 } else {
-  stdout.write(' Iniciante');
+  stdout.write('Iniciante');
 }
 }
