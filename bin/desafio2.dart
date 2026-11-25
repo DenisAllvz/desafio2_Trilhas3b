@@ -93,9 +93,6 @@ for (int i = 0; i < perguntasDaPartida.length; i++) {
   } else {
   print('Resposta incorreta!');
   String letraCorreta = perguntasDaPartida[i]['correta']!;
-  String? textoCorreto = perguntasDaPartida[i][letraCorreta];
-
-print('A alternativa correta era $letraCorreta) $textoCorreto');
   print('A alternativa correta era ${perguntasDaPartida[i]['correta']}: ${perguntasDaPartida[i][letraCorreta]}');
   }
 }
