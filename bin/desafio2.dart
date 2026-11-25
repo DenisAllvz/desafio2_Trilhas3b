@@ -5,11 +5,9 @@ void main(List<String> arguments) {
 
 int pontos = 0;
 
-
-
 print('''
 ========================================
-            HARDWARE MASTER
+            CODE & TECH
 ========================================
 
 Teste seus conhecimentos sobre hardware
@@ -27,16 +25,57 @@ while (nome == null || nome.trim().isEmpty) {
 
 print("Bem vindo $nome!");
 
-for (int i = 0; i < perguntas.length; i++) {
+stdout.write('Selecione o nível de dificuldade\n1 - Fácil \n2 - Médio \n3 - Difícil: \n(digite o número): ');
+String? nivelDificuldade = stdin.readLineSync()?.trim();
+
+while (nivelDificuldade == null || !['1', '2', '3'].contains(nivelDificuldade)) {
+    stdout.write('Nível de dificuldade inválido. Por favor, selecione 1, 2 ou 3: ');
+    nivelDificuldade = stdin.readLineSync()?.trim();
+}
+
+String nivelEscolhido;
+
+switch (nivelDificuldade) {
+  case '1':
+    nivelEscolhido = 'facil';
+    break;
+
+  case '2':
+    nivelEscolhido = 'medio';
+    break;
+
+  case '3':
+    nivelEscolhido = 'dificil';
+    break;
+
+  default:
+    nivelEscolhido = 'facil';
+}
+
+
+List<Map<String, String>> perguntasFiltradas =
+    perguntas.where((pergunta) => pergunta['nivel'] == nivelEscolhido).toList();
+
+perguntasFiltradas.shuffle();
+
+List<Map<String, String>> perguntasDaPartida =
+    perguntasFiltradas.take(5).toList();
+
+print('Nível selecionado: $nivelEscolhido');
+print('Perguntas encontradas: ${perguntasFiltradas.length}');
+print('Perguntas sorteadas: ${perguntasDaPartida.length}');
+
+
+for (int i = 0; i < perguntasDaPartida.length; i++) {
 
   print('\nPERGUNTA ${i + 1}');
 
-  print('\n${perguntas[i]['enunciado']}\n');
+  print('\n${perguntasDaPartida[i]['enunciado']}\n');
 
-  print('A) ${perguntas[i]['A']}');
-  print('B) ${perguntas[i]['B']}');
-  print('C) ${perguntas[i]['C']}');
-  print('D) ${perguntas[i]['D']}');
+  print('A) ${perguntasDaPartida[i]['A']}');
+  print('B) ${perguntasDaPartida[i]['B']}');
+  print('C) ${perguntasDaPartida[i]['C']}');
+  print('D) ${perguntasDaPartida[i]['D']}');
 
   List<String> alternativasValidas = ['A', 'B', 'C', 'D'];
 
@@ -48,16 +87,41 @@ for (int i = 0; i < perguntas.length; i++) {
   resposta = stdin.readLineSync()?.trim().toUpperCase();
 }
 
-  if (resposta == perguntas[i]['correta']) {
+  if (resposta == perguntasDaPartida[i]['correta']) {
   print('Resposta correta!');
   pontos++;
   } else {
   print('Resposta incorreta!');
-  print('A alternativa correta era ${perguntas[i]['correta']}: ${perguntas[i]['B']}');
+  String letraCorreta = perguntasDaPartida[i]['correta']!;
+  String? textoCorreto = perguntasDaPartida[i][letraCorreta];
+
+print('A alternativa correta era $letraCorreta) $textoCorreto');
+  print('A alternativa correta era ${perguntasDaPartida[i]['correta']}: ${perguntasDaPartida[i][letraCorreta]}');
   }
 }
 
-print('Pontuação final: $pontos de ${perguntas.length}');
+print('Pontuação final: $pontos de ${perguntasDaPartida.length}');
 
+double aproveitamento = (pontos / perguntasDaPartida.length) * 100;
 
+print('''
+========================================
+             RESULTADO FINAL
+========================================
+
+Jogador: $nome
+Acertos: $pontos de ${perguntasDaPartida.length}
+Aproveitamento: ${aproveitamento.toStringAsFixed(2)}%
+
+''');
+
+if (aproveitamento >= 90) {
+  stdout.write('	Mestre da computação');
+} else if (aproveitamento >= 60) {
+  stdout.write(' Técnico em TI');
+} else if (aproveitamento >= 40) {
+  stdout.write(' Básico em TI');
+} else {
+  stdout.write(' Iniciante');
+}
 }
