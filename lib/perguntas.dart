@@ -1,4 +1,3 @@
-
 List<Map<String, String>> perguntas = [
   // ========================================
   // NÍVEL FÁCIL — 20 PERGUNTAS
@@ -24,7 +23,8 @@ List<Map<String, String>> perguntas = [
     'nivel': 'facil',
   },
   {
-    'enunciado': 'Qual dispositivo é utilizado para armazenar arquivos permanentemente?',
+    'enunciado':
+        'Qual dispositivo é utilizado para armazenar arquivos permanentemente?',
     'A': 'Mouse',
     'B': 'Processador',
     'C': 'SSD',
@@ -62,7 +62,8 @@ List<Map<String, String>> perguntas = [
     'nivel': 'facil',
   },
   {
-    'enunciado': 'Qual estrutura é utilizada para tomar decisões em um programa?',
+    'enunciado':
+        'Qual estrutura é utilizada para tomar decisões em um programa?',
     'A': 'print',
     'B': 'import',
     'C': 'if',
@@ -147,7 +148,8 @@ List<Map<String, String>> perguntas = [
     'nivel': 'facil',
   },
   {
-    'enunciado': 'Qual serviço é utilizado para enviar e receber mensagens eletrônicas?',
+    'enunciado':
+        'Qual serviço é utilizado para enviar e receber mensagens eletrônicas?',
     'A': 'Bluetooth',
     'B': 'BIOS',
     'C': 'HDMI',
@@ -497,7 +499,8 @@ List<Map<String, String>> perguntas = [
     'nivel': 'dificil',
   },
   {
-    'enunciado': 'Qual é uma função importante do kernel de um sistema operacional?',
+    'enunciado':
+        'Qual é uma função importante do kernel de um sistema operacional?',
     'A': 'Editar imagens',
     'B': 'Navegar na internet',
     'C': 'Renderizar páginas HTML',
@@ -555,7 +558,8 @@ List<Map<String, String>> perguntas = [
     'nivel': 'dificil',
   },
   {
-    'enunciado': 'O que representa uma chave primária em um banco de dados relacional?',
+    'enunciado':
+        'O que representa uma chave primária em um banco de dados relacional?',
     'A': 'Um campo ou conjunto de campos que identifica cada linha de forma única',
     'B': 'A senha do administrador',
     'C': 'O endereço físico do servidor',

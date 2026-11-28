@@ -1,9 +1,9 @@
 import 'dart:io';
+
 import 'package:desafio2/perguntas.dart';
 
 void main(List<String> arguments) {
-
-print('''
+  print('''
 ========================================
               CODE & TECH
 ========================================
@@ -16,30 +16,30 @@ redes, segurança digital e tecnologia.
 ========================================
 ''');
 
-String nome = solicitarNome();
+  String nome = solicitarNome();
 
-print("Bem vindo, $nome!");
+  print("Bem vindo, $nome!");
 
-String nivelEscolhido = selecionarDificuldade();
+  String nivelEscolhido = selecionarDificuldade();
 
-List<Map<String, String>> perguntasFiltradas =
-    perguntas.where((pergunta) => pergunta['nivel'] == nivelEscolhido).toList();
+  List<Map<String, String>> perguntasFiltradas = perguntas
+      .where((pergunta) => pergunta['nivel'] == nivelEscolhido)
+      .toList();
 
-perguntasFiltradas.shuffle();
+  perguntasFiltradas.shuffle();
 
-List<Map<String, String>> perguntasDaPartida =
-    perguntasFiltradas.take(5).toList();
+  List<Map<String, String>> perguntasDaPartida = perguntasFiltradas
+      .take(5)
+      .toList();
 
-if (perguntasDaPartida.isEmpty) {
-  print('Nenhuma pergunta disponível para esse nível.');
-  return;
-}
+  if (perguntasDaPartida.isEmpty) {
+    print('Nenhuma pergunta disponível para esse nível.');
+    return;
+  }
 
-int pontos = iniciarPartida(nome, nivelEscolhido, perguntasDaPartida);
+  int pontos = iniciarPartida(nome, nivelEscolhido, perguntasDaPartida);
 
-print('Pontuação final: $pontos de ${perguntasDaPartida.length}');
-
-mostrarResultado(nome, pontos, perguntasDaPartida.length);
+  mostrarResultado(nome, pontos, perguntasDaPartida.length);
 }
 
 String solicitarNome() {
@@ -93,7 +93,11 @@ Digite o número: ''');
   return nivelEscolhido;
 }
 
-int iniciarPartida(String nome, String nivelEscolhido, List<Map<String, String>> perguntasDaPartida) {
+int iniciarPartida(
+  String nome,
+  String nivelEscolhido,
+  List<Map<String, String>> perguntasDaPartida,
+) {
   int pontos = 0;
   print('''
 ========================================
@@ -105,40 +109,41 @@ Quantidade de perguntas: ${perguntasDaPartida.length}
 
 Boa sorte, $nome!
 ''');
-  
+
   final alternativasValidas = ['A', 'B', 'C', 'D'];
   for (int i = 0; i < perguntasDaPartida.length; i++) {
+    print('\nPERGUNTA ${i + 1}');
 
-  print('\nPERGUNTA ${i + 1}');
+    print('\n${perguntasDaPartida[i]['enunciado']}\n');
 
-  print('\n${perguntasDaPartida[i]['enunciado']}\n');
+    print('A) ${perguntasDaPartida[i]['A']}');
+    print('B) ${perguntasDaPartida[i]['B']}');
+    print('C) ${perguntasDaPartida[i]['C']}');
+    print('D) ${perguntasDaPartida[i]['D']}');
 
-  print('A) ${perguntasDaPartida[i]['A']}');
-  print('B) ${perguntasDaPartida[i]['B']}');
-  print('C) ${perguntasDaPartida[i]['C']}');
-  print('D) ${perguntasDaPartida[i]['D']}');
+    stdout.write("Sua resposta:");
+    String? resposta = stdin.readLineSync()?.trim().toUpperCase();
 
-  stdout.write("Sua resposta:");
-  String? resposta = stdin.readLineSync()?.trim().toUpperCase();
+    while (resposta == null || !alternativasValidas.contains(resposta)) {
+      stdout.write('Alternativa inválida! Digite A, B, C ou D: ');
+      resposta = stdin.readLineSync()?.trim().toUpperCase();
+    }
 
-  while (resposta == null || !alternativasValidas.contains(resposta)) {
-  stdout.write('Alternativa inválida! Digite A, B, C ou D: ');
-  resposta = stdin.readLineSync()?.trim().toUpperCase();
+    if (resposta == perguntasDaPartida[i]['correta']) {
+      print('Resposta correta!');
+      pontos++;
+    } else {
+      print('Resposta incorreta!');
+      String letraCorreta = perguntasDaPartida[i]['correta']!;
+      print(
+        'A alternativa correta era ${perguntasDaPartida[i]['correta']}: ${perguntasDaPartida[i][letraCorreta]}',
+      );
+    }
   }
-
-  if (resposta == perguntasDaPartida[i]['correta']) {
-  print('Resposta correta!');
-  pontos++;
-  } else {
-  print('Resposta incorreta!');
-  String letraCorreta = perguntasDaPartida[i]['correta']!;
-  print('A alternativa correta era ${perguntasDaPartida[i]['correta']}: ${perguntasDaPartida[i][letraCorreta]}');
-  }
-  }return pontos;
+  return pontos;
 }
 
 void mostrarResultado(String nome, int pontos, int totalPerguntas) {
-
   double aproveitamento = (pontos / totalPerguntas) * 100;
 
   print('''
