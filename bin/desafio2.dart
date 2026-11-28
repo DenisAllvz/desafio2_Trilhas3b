@@ -3,8 +3,6 @@ import 'package:desafio2/perguntas.dart';
 
 void main(List<String> arguments) {
 
-int pontos = 0;
-
 print('''
 ========================================
               CODE & TECH
@@ -18,42 +16,11 @@ redes, segurança digital e tecnologia.
 ========================================
 ''');
 
-stdout.write('Digite seu nome: ');
-String? nome = stdin.readLineSync();
-while (nome == null || nome.trim().isEmpty) {
-    stdout.write("Nome inválido. Por favor, insira um nome válido:");
-    nome = stdin.readLineSync();
-}
+String nome = solicitarNome();
 
-print("Bem vindo $nome!");
+print("Bem vindo, $nome!");
 
-stdout.write('Selecione o nível de dificuldade\n1 - Fácil \n2 - Médio \n3 - Difícil: \n(digite o número): ');
-String? nivelDificuldade = stdin.readLineSync()?.trim();
-
-while (nivelDificuldade == null || !['1', '2', '3'].contains(nivelDificuldade)) {
-    stdout.write('Nível de dificuldade inválido. Por favor, selecione 1, 2 ou 3: ');
-    nivelDificuldade = stdin.readLineSync()?.trim();
-}
-
-String nivelEscolhido;
-
-switch (nivelDificuldade) {
-  case '1':
-    nivelEscolhido = 'facil';
-    break;
-
-  case '2':
-    nivelEscolhido = 'medio';
-    break;
-
-  case '3':
-    nivelEscolhido = 'dificil';
-    break;
-
-  default:
-    nivelEscolhido = 'facil';
-}
-
+String nivelEscolhido = selecionarDificuldade();
 
 List<Map<String, String>> perguntasFiltradas =
     perguntas.where((pergunta) => pergunta['nivel'] == nivelEscolhido).toList();
@@ -68,7 +35,67 @@ if (perguntasDaPartida.isEmpty) {
   return;
 }
 
-print('''
+int pontos = iniciarPartida(nome, nivelEscolhido, perguntasDaPartida);
+
+print('Pontuação final: $pontos de ${perguntasDaPartida.length}');
+
+mostrarResultado(nome, pontos, perguntasDaPartida.length);
+}
+
+String solicitarNome() {
+  stdout.write('Digite seu nome: ');
+  String? nome = stdin.readLineSync();
+
+  while (nome == null || nome.trim().isEmpty) {
+    stdout.write('Nome inválido. Digite novamente: ');
+    nome = stdin.readLineSync();
+  }
+
+  return nome.trim();
+}
+
+String selecionarDificuldade() {
+  stdout.write('''
+Selecione o nível de dificuldade:
+
+1 - Fácil
+2 - Médio
+3 - Difícil
+
+Digite o número: ''');
+
+  String? escolha = stdin.readLineSync()?.trim();
+
+  while (escolha == null || !['1', '2', '3'].contains(escolha)) {
+    stdout.write('Opção inválida! Digite 1, 2 ou 3: ');
+    escolha = stdin.readLineSync()?.trim();
+  }
+
+  String nivelEscolhido;
+
+  switch (escolha) {
+    case '1':
+      nivelEscolhido = 'facil';
+      break;
+
+    case '2':
+      nivelEscolhido = 'medio';
+      break;
+
+    case '3':
+      nivelEscolhido = 'dificil';
+      break;
+
+    default:
+      nivelEscolhido = 'facil';
+  }
+
+  return nivelEscolhido;
+}
+
+int iniciarPartida(String nome, String nivelEscolhido, List<Map<String, String>> perguntasDaPartida) {
+  int pontos = 0;
+  print('''
 ========================================
            PARTIDA INICIADA
 ========================================
@@ -78,8 +105,9 @@ Quantidade de perguntas: ${perguntasDaPartida.length}
 
 Boa sorte, $nome!
 ''');
-
-for (int i = 0; i < perguntasDaPartida.length; i++) {
+  
+  final alternativasValidas = ['A', 'B', 'C', 'D'];
+  for (int i = 0; i < perguntasDaPartida.length; i++) {
 
   print('\nPERGUNTA ${i + 1}');
 
@@ -90,15 +118,13 @@ for (int i = 0; i < perguntasDaPartida.length; i++) {
   print('C) ${perguntasDaPartida[i]['C']}');
   print('D) ${perguntasDaPartida[i]['D']}');
 
-  List<String> alternativasValidas = ['A', 'B', 'C', 'D'];
-
   stdout.write("Sua resposta:");
   String? resposta = stdin.readLineSync()?.trim().toUpperCase();
 
   while (resposta == null || !alternativasValidas.contains(resposta)) {
   stdout.write('Alternativa inválida! Digite A, B, C ou D: ');
   resposta = stdin.readLineSync()?.trim().toUpperCase();
-}
+  }
 
   if (resposta == perguntasDaPartida[i]['correta']) {
   print('Resposta correta!');
@@ -108,29 +134,31 @@ for (int i = 0; i < perguntasDaPartida.length; i++) {
   String letraCorreta = perguntasDaPartida[i]['correta']!;
   print('A alternativa correta era ${perguntasDaPartida[i]['correta']}: ${perguntasDaPartida[i][letraCorreta]}');
   }
+  }return pontos;
 }
 
-print('Pontuação final: $pontos de ${perguntasDaPartida.length}');
+void mostrarResultado(String nome, int pontos, int totalPerguntas) {
 
-double aproveitamento = (pontos / perguntasDaPartida.length) * 100;
+  double aproveitamento = (pontos / totalPerguntas) * 100;
 
-print('''
+  print('''
 ========================================
              RESULTADO FINAL
 ========================================
 
 Jogador: $nome
-Acertos: $pontos de ${perguntasDaPartida.length}
+Acertos: $pontos de $totalPerguntas
 Aproveitamento: ${aproveitamento.toStringAsFixed(2)}%
+
 ''');
 
-if (aproveitamento >= 90) {
-  stdout.write('Mestre da computação');
-} else if (aproveitamento >= 60) {
-  stdout.write('Técnico em TI');
-} else if (aproveitamento >= 40) {
-  stdout.write('Básico em TI');
-} else {
-  stdout.write('Iniciante');
-}
+  if (aproveitamento >= 90) {
+    print('Classificação: Mestre da Computação');
+  } else if (aproveitamento >= 60) {
+    print('Classificação: Técnico em TI');
+  } else if (aproveitamento >= 40) {
+    print('Classificação: Básico em TI');
+  } else {
+    print('Classificação: Iniciante');
+  }
 }
